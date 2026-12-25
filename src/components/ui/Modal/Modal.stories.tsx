@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Button } from '../Button';
 import { Input, Textarea } from '../Form';
-import { Dialog } from './Dialog';
+import { Dialog, type DialogType } from './Dialog';
 import { Modal, ModalBody, ModalFooter } from './Modal';
 
 const meta: Meta<typeof Modal> = {
@@ -219,7 +219,7 @@ export const DialogExamples: Story = {
             key={dialog.type}
             isOpen={dialogType === dialog.type}
             onClose={() => setDialogType(null)}
-            type={dialog.type as any}
+            type={dialog.type as DialogType}
             title={dialog.title}
             message={dialog.message}
             showCancel={dialog.type === 'warning'}

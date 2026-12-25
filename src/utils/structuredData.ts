@@ -1,121 +1,31 @@
 import { AppConfig } from './AppConfig';
-import { getAssetPath } from './Helpers';
+import { getAbsoluteUrl } from './Helpers';
 
-// Helper function to get the base URL from environment or use relative paths
-const getBaseUrl = () => {
-  if (typeof window !== 'undefined') {
-    return window.location.origin;
-  }
-  return process.env.NEXT_PUBLIC_SITE_URL || '';
-};
-
+/** Organisation record shared by every page's structured data. */
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'FinancialService',
-  '@id': '#organization',
-  name: 'AAGT Private Loans',
-  legalName: 'AAGT Private Loans Pty Ltd',
-  url: getBaseUrl(),
-  logo: getAssetPath('/images/aagt_logo_no_background.png'),
-  image: getAssetPath('/images/aagt_logo_no_background.png'),
+  '@id': `${getAbsoluteUrl('/')}#organization`,
+  name: AppConfig.name,
+  legalName: AppConfig.legalName,
+  url: getAbsoluteUrl('/'),
+  logo: getAbsoluteUrl('/images/aagt-logo.png'),
+  image: getAbsoluteUrl('/og-image.jpg'),
   description:
-    'Direct private lending company offering fast business funding from $150,000 to $10,000,000 with same day approval and 4-day settlement',
+    'Direct private lender offering business and investment loans from $150,000 to $10,000,000 with same day approval and settlement in as little as 4 business days.',
+  telephone: AppConfig.phone,
+  email: AppConfig.email,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Sydney',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
+    addressLocality: AppConfig.location.locality,
+    addressRegion: AppConfig.location.regionCode,
+    addressCountry: AppConfig.location.countryCode,
   },
-  telephone: '+61 461 534 088',
-  email: AppConfig.email,
-  priceRange: '$150,000-$10,000,000',
-  areaServed: 'Australia',
-  slogan: AppConfig.mission,
-  knowsAbout: [
-    'Business Loans',
-    'Investment Loans',
-    'Private Lending',
-    'Second Mortgages',
-    'Off-the-Plan Finance',
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Private Loan Products',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'FinancialProduct',
-          name: 'Business Loans',
-          description: 'Fast business funding from $150,000 to $10,000,000',
-          url: '/business-loans',
-        },
-        amount: {
-          '@type': 'MonetaryAmount',
-          minValue: 150000,
-          maxValue: 10000000,
-          currency: 'AUD',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'FinancialProduct',
-          name: 'Investment Loans',
-          description: 'Funding for any worthwhile business or investment purpose',
-          url: '/investment-loans',
-        },
-        amount: {
-          '@type': 'MonetaryAmount',
-          minValue: 150000,
-          maxValue: 10000000,
-          currency: 'AUD',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'FinancialProduct',
-          name: 'Second Mortgages',
-          description: 'Up to 75% LVR for additional capital needs',
-          url: '/business-loans',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'FinancialProduct',
-          name: 'Off-the-Plan Finance',
-          description: 'Special financing solutions for off-the-plan property purchases',
-          url: '/investment-loans',
-        },
-      },
-    ],
-  },
-};
-
-export const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': '#website',
-  url: getBaseUrl(),
-  name: 'AAGT Private Loans',
-  description:
-    'Direct business funding from $150,000 to $10,000,000. Fast approvals, competitive rates, and flexible terms.',
-  publisher: {
-    '@id': '#organization',
-  },
-  potentialAction: [
-    {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: '/apply?amount={loan_amount}',
-      },
-      'query-input': 'required name=loan_amount',
-    },
-  ],
-  inLanguage: 'en-AU',
+  areaServed: { '@type': 'Country', name: AppConfig.location.country },
+  openingHours: AppConfig.openingHours,
+  priceRange: AppConfig.loanRange.label,
+  slogan: AppConfig.slogan,
+  knowsAbout: ['Business Loans', 'Investment Loans', 'Private Lending', 'Second Mortgages'],
 };
 
 export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
@@ -125,33 +35,39 @@ export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) =>
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: item.url,
+    item: getAbsoluteUrl(item.url),
   })),
 });
 
 export const loanProductSchema = (loan: {
   name: string;
   description: string;
-  minAmount: number;
-  maxAmount: number;
   url: string;
+  minRate?: number;
+  minAmount?: number;
+  maxAmount?: number;
 }) => ({
   '@context': 'https://schema.org',
   '@type': 'FinancialProduct',
   name: loan.name,
   description: loan.description,
-  provider: {
-    '@id': '#organization',
-  },
-  interestRate: 'Competitive rates',
-  feesAndCommissionsSpecification: 'Fee-free approval process',
+  url: getAbsoluteUrl(loan.url),
+  provider: { '@id': `${getAbsoluteUrl('/')}#organization` },
+  ...(loan.minRate !== undefined && {
+    interestRate: {
+      '@type': 'QuantitativeValue',
+      minValue: loan.minRate,
+      maxValue: AppConfig.rates.ceiling,
+      unitText: 'percent per annum',
+    },
+  }),
+  feesAndCommissionsSpecification: `No application fee. Establishment fee ${AppConfig.fees.establishment}. No ongoing or early exit fees.`,
   amount: {
     '@type': 'MonetaryAmount',
-    minValue: loan.minAmount,
-    maxValue: loan.maxAmount,
-    currency: 'AUD',
+    minValue: loan.minAmount ?? AppConfig.loanRange.min,
+    maxValue: loan.maxAmount ?? AppConfig.loanRange.max,
+    currency: AppConfig.loanRange.currency,
   },
-  url: loan.url,
 });
 
 export const faqSchema = (questions: Array<{ question: string; answer: string }>) => ({
@@ -160,32 +76,6 @@ export const faqSchema = (questions: Array<{ question: string; answer: string }>
   mainEntity: questions.map((item) => ({
     '@type': 'Question',
     name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 });
-
-export const financialServiceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FinancialService',
-  '@id': '#financialservice',
-  name: 'AAGT Private Loans',
-  image: getAssetPath('/images/aagt_logo_no_background.png'),
-  '@graph': [
-    {
-      '@id': '#organization',
-    },
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Sydney',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
-  },
-  url: getBaseUrl(),
-  telephone: '+61 461 534 088',
-  serviceType: 'Private Lending',
-  areaServed: 'Australia',
-};

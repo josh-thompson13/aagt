@@ -70,8 +70,8 @@ export const PricingCard = forwardRef<HTMLDivElement, PricingCardProps>(
           </div>
 
           <ul className="space-y-3">
-            {features.map((feature, index) => (
-              <li key={index} className="flex items-start gap-3">
+            {features.map((feature) => (
+              <li key={feature.text} className="flex items-start gap-3">
                 <Check
                   className={cn(
                     'w-5 h-5 flex-shrink-0 mt-0.5',

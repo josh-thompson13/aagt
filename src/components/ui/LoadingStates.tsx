@@ -210,7 +210,6 @@ export const LoadingSpinner = ({
   );
 };
 
-
 // Page Transition Loading
 export const PageTransitionLoading = () => {
   return (
@@ -271,7 +270,13 @@ export const ErrorState = ({
         animate={{ scale: 1 }}
         transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
       >
-        <svg className="w-8 h-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg
+          className="w-8 h-8 text-red-600"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

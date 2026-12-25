@@ -93,11 +93,21 @@ export {
   X as XIcon,
   XCircle,
 } from 'lucide-react';
+// App-like Transitions
+export {
+  FlipCard,
+  LoadingTransition,
+  ModalTransition,
+  PageTransition,
+  PullToRefresh,
+  StaggerContainer,
+  StaggerItem,
+  TabTransition,
+  useHapticFeedback,
+} from './AppTransitions';
 export * from './Button';
-
 // Card Components
 export * from './Card';
-export { FeaturesGrid } from './FeaturesGrid';
 // Form Components
 export * from './Form';
 export {
@@ -114,19 +124,4 @@ export {
 export * from './Modal';
 // Notification Components
 export * from './Notification';
-// Legacy UI Components
-export { TrustIndicators } from './TrustIndicators';
 export { WhyAAGT } from './WhyAAGT';
-
-// App-like Transitions
-export {
-  PageTransition,
-  LoadingTransition,
-  StaggerContainer,
-  StaggerItem,
-  ModalTransition,
-  FlipCard,
-  PullToRefresh,
-  TabTransition,
-  useHapticFeedback,
-} from './AppTransitions';

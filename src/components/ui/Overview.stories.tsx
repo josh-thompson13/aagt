@@ -2,16 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Calculator, DollarSign, TrendingUp } from 'lucide-react';
 import { useState } from 'react';
 import {
-    Button,
-    Card,
-    CardBody,
-    CardFooter,
-    CardHeader,
-    Input,
-    Modal,
-    PricingCard,
-    ToastProvider,
-    useToast,
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  Input,
+  Modal,
+  PricingCard,
+  ToastProvider,
+  useToast,
 } from './index';
 
 const meta: Meta = {
@@ -195,9 +195,7 @@ const ComponentShowcase = () => {
               <h3 className="text-lg font-semibold">Quick Application</h3>
             </CardHeader>
             <CardBody>
-              <p className="text-gray-600">
-                Streamlined application process with fast approvals.
-              </p>
+              <p className="text-gray-600">Streamlined application process with fast approvals.</p>
             </CardBody>
           </Card>
           <Card>

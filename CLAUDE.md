@@ -34,9 +34,10 @@ This project transforms an SEO-optimized real estate website template into a pro
 ### Core Services to Highlight
 1. **Business Loans**: $150,000 to $10,000,000 for business expansion and operations
 2. **Investment Loans**: Flexible funding for various investment opportunities
-3. **Property Development Finance**: Specialized solutions for off-the-plan purchases
-4. **Second Mortgages**: Up to 75% LVR for additional capital needs
-5. **Bridge Financing**: Short-term solutions with 1-24 month terms
+3. **Second Mortgages**: Up to 75% LVR for additional capital needs
+4. **Bridge Financing**: Short-term solutions with 1-24 month terms
+
+Off-the-plan purchase funding is no longer offered and must not be reintroduced anywhere on the site.
 
 ## Page Structure Recommendations
 
@@ -106,7 +107,6 @@ Replace property listings with:
 - "same day business loan approval"
 - "short term business funding Australia"
 - "second mortgage business loan"
-- "off the plan property finance"
 - "bridge loans for business"
 
 ### Meta Descriptions

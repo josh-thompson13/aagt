@@ -1,146 +1,91 @@
-import { LazyImage } from '@/components/common/LazyImage';
-import { AppConfig } from '@/utils/AppConfig';
-import { getAssetPath } from '@/utils/Helpers';
 import { ArrowRight, Award, Clock, DollarSign, Heart, Shield, Target } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { LazyImage } from '@/components/common/LazyImage';
+import { StructuredData } from '@/components/common/StructuredData';
+import { AppConfig } from '@/utils/AppConfig';
+import { getAssetPath } from '@/utils/Helpers';
+import { breadcrumbSchema, faqSchema, organizationSchema } from '@/utils/structuredData';
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'About AAGT Private Loans | Direct Lending Specialists',
-    description:
-      'Discover how AAGT Private Loans is transforming business funding with direct lending, same day approvals, and competitive rates. Meet our experienced lending team.',
-    keywords:
-      'AAGT private loans about, direct business lender, private lending specialists, alternative business funding, lending team experience, business loan experts',
-    alternates: {
-      canonical: '/about',
-    },
-    openGraph: {
-      title: 'About AAGT Private Loans | Direct Lending Specialists',
-      description:
-        'Discover how AAGT Private Loans is transforming business funding with direct lending and competitive rates.',
-      url: '/about',
-      siteName: 'AAGT Private Loans',
-      images: [
-        {
-          url: '/og-about.jpg',
-          width: 1200,
-          height: 630,
-          alt: 'AAGT Private Loans Team - Direct Lending Specialists',
-        },
-      ],
-      locale: 'en_AU',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'About AAGT Private Loans | Direct Lending Specialists',
-      description:
-        'Discover how AAGT Private Loans is transforming business funding with direct lending.',
-      images: ['/twitter-about.jpg'],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: 'About AAGT Private Loans | Direct Private Lender',
+  description: `AAGT Private Loans is a ${AppConfig.location.region}-based direct private lender funding Australian businesses and investors from ${AppConfig.loanRange.label}. Learn how we lend and why borrowers choose us.`,
+  keywords:
+    'AAGT private loans about, direct business lender, private lending specialists, alternative business funding, Queensland private lender',
+  alternates: { canonical: '/about' },
+};
+
+const keyFeatures = [
+  { icon: Clock, text: 'Same Day Decisions', color: 'bg-blue-500' },
+  { icon: DollarSign, text: 'Our Own Funds', color: 'bg-green-500' },
+  { icon: Shield, text: 'Secured Lending Only', color: 'bg-purple-500' },
+  { icon: Target, text: 'Personal Service', color: 'bg-orange-500' },
+];
+
+const faqs = [
+  {
+    question: 'What makes AAGT different from banks and other lenders?',
+    answer:
+      'We are a direct lender using our own funds, which means no committee delays, faster approvals and more flexible terms. We assess the security and the purpose of the loan rather than relying on credit scores alone.',
+  },
+  {
+    question: 'What loan amounts do you offer?',
+    answer: `We provide business and investment funding from ${AppConfig.loanRange.label} for any worthwhile business purpose, including expansion, equipment, working capital, property settlement and investment opportunities.`,
+  },
+  {
+    question: 'How quickly can I get approved and receive funds?',
+    answer:
+      'We offer same day approval for qualified applicants, with settlement typically within 4 business days of approval once legal documents are signed.',
+  },
+  {
+    question: 'Who can borrow from AAGT?',
+    answer:
+      'We lend to companies, incorporated bodies and trustees for business and investment purposes. We do not provide personal or consumer loans. Every loan is secured by a first or second mortgage over Australian real estate.',
+  },
+];
 
 export default function About() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'FinancialService',
-    name: 'AAGT Private Loans',
-    description:
-      'Direct private lending company providing fast business funding with same day approval and competitive rates',
-    url: '/',
-    logo: getAssetPath('/images/aagt_logo_no_background.png'),
-    address: {
-      '@type': 'PostalAddress',
-      addressRegion: 'NSW',
-      addressCountry: 'AU',
-    },
-    areaServed: 'Australia',
-    serviceType: ['Business Loans', 'Investment Loans', 'Private Lending', 'Second Mortgages'],
-    foundingDate: '2020',
-    slogan: AppConfig.mission,
-  };
-
-  const keyFeatures = [
-    { icon: Clock, text: 'Same Day Decisions', color: 'bg-blue-500' },
-    { icon: DollarSign, text: 'Direct Funding', color: 'bg-green-500' },
-    { icon: Shield, text: 'Proven Track Record', color: 'bg-purple-500' },
-    { icon: Target, text: 'Personal Service', color: 'bg-orange-500' },
-  ];
-
-
-  const faqs = [
-    {
-      question: 'What makes AAGT different from banks and other lenders?',
-      answer:
-        "We're a direct lender using our own funds, which means no committee delays, faster approvals, and more flexible terms. We focus on your business potential rather than just credit scores.",
-    },
-    {
-      question: 'What loan amounts do you offer?',
-      answer:
-        'We provide business funding from $150,000 to $10,000,000 for any worthwhile business purpose including expansion, equipment, working capital, and investment opportunities.',
-    },
-    {
-      question: 'How quickly can I get approved and receive funds?',
-      answer:
-        'We offer same day approval for qualified applicants, with funds typically available within 4 working days of approval. Our streamlined process eliminates unnecessary delays.',
-    },
-    {
-      question: 'What documentation do you require?',
-      answer:
-        'We require minimal documentation compared to traditional lenders. Our streamlined process focuses on the essentials needed to assess your funding request quickly and efficiently.',
-    },
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about' },
   ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <StructuredData data={breadcrumbSchema(breadcrumbs)} />
+      <StructuredData data={organizationSchema} />
+      <StructuredData data={faqSchema(faqs)} />
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="relative bg-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-50 opacity-50" />
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Main Content */}
             <div className="text-center lg:text-left">
               <p className="text-primary-700 font-semibold text-sm uppercase tracking-wider mb-4">
-                About AAGT Private Loans
-              </p>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Transforming
-                <span className="block text-primary-700">Business Funding</span>
-              </h1>
-              
-              <p className="text-xl md:text-2xl text-gray-600 mb-8">
-                Direct private lending specialists revolutionising business funding with same day approvals, competitive rates, and straightforward processes.
+                About {AppConfig.name}
               </p>
 
-              {/* CTA Buttons */}
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                Direct Private Lending
+                <span className="block text-primary-700">For Australian Business</span>
+              </h1>
+
+              <p className="text-xl md:text-2xl text-gray-600 mb-8">
+                A {AppConfig.location.region}-based private lender funding businesses and investors
+                Australia-wide with same day decisions, published rates and a straightforward
+                process.
+              </p>
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
                 <Link
                   href="/apply"
                   className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium text-white bg-primary-700 hover:bg-primary-800 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
                 >
                   Apply Now
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact"
@@ -150,25 +95,23 @@ export default function About() {
                 </Link>
               </div>
 
-              {/* Key Features Grid */}
-              <div className="grid grid-cols-2 gap-4 max-w-lg mx-auto lg:mx-0">
-                {keyFeatures.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
+              <ul className="grid grid-cols-2 gap-4 max-w-lg mx-auto lg:mx-0">
+                {keyFeatures.map((feature) => (
+                  <li key={feature.text} className="flex items-center gap-3">
                     <div className={`p-2 ${feature.color} rounded-lg`}>
-                      <feature.icon className="h-4 w-4 text-white" />
+                      <feature.icon className="h-4 w-4 text-white" aria-hidden="true" />
                     </div>
                     <span className="text-sm font-medium text-gray-700">{feature.text}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Hero Image */}
             <div className="relative">
               <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-2xl shadow-2xl">
                 <Image
-                  src={getAssetPath("/images/brooke-cagle-JBwcenOuRCg-unsplash.jpg")}
-                  alt="AAGT Private Loans team and professional service"
+                  src={getAssetPath('/images/brooke-cagle-JBwcenOuRCg.webp')}
+                  alt="Smiling professional in conversation at a desk"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -176,19 +119,20 @@ export default function About() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
               </div>
-              
-              {/* Floating Stats Cards */}
-              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-gray-100">
+
+              <div className="absolute -bottom-6 left-2 sm:-left-6 bg-white p-6 rounded-xl shadow-xl border border-gray-100">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">Fast</div>
-                  <div className="text-sm text-gray-600">Funding</div>
+                  <div className="text-2xl font-bold text-green-600">4 Days</div>
+                  <div className="text-sm text-gray-600">Settlement</div>
                 </div>
               </div>
-              
-              <div className="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-xl border border-gray-100">
+
+              <div className="absolute -top-6 right-2 sm:-right-6 bg-white p-4 rounded-xl shadow-xl border border-gray-100">
                 <div className="text-center">
-                  <div className="text-xl font-bold text-green-600">40+</div>
-                  <div className="text-xs text-gray-600">Years of Experience</div>
+                  <div className="text-xl font-bold text-green-600">
+                    {AppConfig.loanRange.shortLabel}
+                  </div>
+                  <div className="text-xs text-gray-600">Loan Range</div>
                 </div>
               </div>
             </div>
@@ -196,13 +140,13 @@ export default function About() {
         </div>
       </section>
 
-      {/* Mission & Vision Section */}
+      {/* Mission and approach */}
       <section className="py-24 bg-primary-900 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-primary-900/90" />
           <LazyImage
-            src={getAssetPath("/images/kevin-matos-Nl_FMFpXo2g-unsplash.jpg")}
-            alt="Professional mission and vision background"
+            src={getAssetPath('/images/kevin-matos-Nl_FMFpXo2g.webp')}
+            alt=""
             fill
             className="object-cover opacity-20"
             sizes="100vw"
@@ -213,48 +157,49 @@ export default function About() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
             <h2 className="text-4xl md:text-5xl font-light mb-4 text-center text-white">
-              Our Purpose & Vision
+              Our Purpose and Approach
             </h2>
             <div className="flex justify-center">
               <p className="text-primary-100 font-light max-w-2xl text-center">
-                The values and vision that drive everything we do at AAGT Private Loans
+                The values that guide every lending decision we make
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Mission */}
-            <div className="p-8 bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 border border-slate-200 transition-all duration-300 group rounded-xl shadow-lg hover:shadow-xl hover:scale-105 backdrop-blur-sm text-center">
+            <div className="p-8 bg-gradient-to-br from-blue-50 to-blue-100 border border-slate-200 rounded-xl shadow-lg text-center">
               <div className="mb-6">
-                <div className="inline-flex p-4 bg-blue-500 rounded-full shadow-md group-hover:shadow-lg transition-all duration-300 mb-4">
-                  <Heart className="w-8 h-8 text-white" />
+                <div className="inline-flex p-4 bg-blue-500 rounded-full shadow-md mb-4">
+                  <Heart className="w-8 h-8 text-white" aria-hidden="true" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
-                {AppConfig.mission}. We believe business funding should be accessible, transparent, and focused on helping entrepreneurs and investors achieve their goals without unnecessary complexity.
+                {AppConfig.mission}. We believe business funding should be accessible, transparent
+                and focused on helping business owners and investors act on opportunities without
+                unnecessary complexity.
               </p>
             </div>
 
-            {/* Vision */}
-            <div className="p-8 bg-gradient-to-br from-emerald-50 to-emerald-100 hover:from-emerald-100 hover:to-emerald-200 border border-slate-200 transition-all duration-300 group rounded-xl shadow-lg hover:shadow-xl hover:scale-105 backdrop-blur-sm text-center">
+            <div className="p-8 bg-gradient-to-br from-emerald-50 to-emerald-100 border border-slate-200 rounded-xl shadow-lg text-center">
               <div className="mb-6">
-                <div className="inline-flex p-4 bg-emerald-500 rounded-full shadow-md group-hover:shadow-lg transition-all duration-300 mb-4">
-                  <Award className="w-8 h-8 text-white" />
+                <div className="inline-flex p-4 bg-emerald-500 rounded-full shadow-md mb-4">
+                  <Award className="w-8 h-8 text-white" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">How We Lend</h3>
               </div>
               <p className="text-gray-700 leading-relaxed">
-                To revolutionise private lending by eliminating the friction between ambition and capital. We're building a future where smart businesses get funded on merit, not bureaucracy - where a great opportunity doesn't have to wait weeks for committee approval.
+                We lend our own money, secured by Australian real estate, to corporate and trustee
+                borrowers. Because the people assessing your application are the people funding it,
+                decisions are made in hours rather than weeks and the terms we quote are the terms
+                you get.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-
-
-      {/* FAQ Section */}
+      {/* FAQ */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
@@ -263,26 +208,34 @@ export default function About() {
             </h2>
             <div className="flex justify-center">
               <p className="text-gray-600 font-light max-w-2xl text-center">
-                Common questions about AAGT Private Loans and our business funding services
+                Common questions about {AppConfig.name} and how we fund businesses
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="p-8 bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 border border-slate-200 transition-all duration-300 group rounded-xl shadow-lg hover:shadow-xl"
+            {faqs.map((faq) => (
+              <article
+                key={faq.question}
+                className="p-8 bg-gradient-to-br from-blue-50 to-blue-100 border border-slate-200 rounded-xl shadow-lg"
               >
                 <h3 className="font-semibold text-gray-900 mb-4 text-lg">{faq.question}</h3>
                 <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-              </div>
+              </article>
             ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              href="/faq"
+              className="inline-flex items-center text-primary-700 font-semibold hover:text-primary-800"
+            >
+              See all frequently asked questions
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
-
-    
     </>
   );
 }

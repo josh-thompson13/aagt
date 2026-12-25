@@ -234,7 +234,7 @@ export const TestimonialCards: Story = {
       <TestimonialCard
         quote="AAGT Private Loans helped us secure funding quickly when traditional banks couldn't. Their process was seamless and professional."
         author="Sarah Johnson"
-        role="CEO"
+        jobTitle="CEO"
         company="TechStart Solutions"
         rating={5}
       />
@@ -242,7 +242,7 @@ export const TestimonialCards: Story = {
       <TestimonialCard
         quote="The team at AAGT understood our business needs and provided flexible terms that worked for our cash flow."
         author="Michael Chen"
-        role="Founder"
+        jobTitle="Founder"
         company="Chen Property Group"
         rating={5}
         variant="glassmorphism"

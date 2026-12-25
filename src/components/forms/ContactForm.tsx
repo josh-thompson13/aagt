@@ -1,27 +1,24 @@
-"use client";
+'use client';
 
-import { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+
+const emptyForm = { name: '', email: '', phone: '', message: '' };
+
+const inputClass =
+  'w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-teal-500 focus:ring-2 focus:ring-teal-500';
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    _form: 'contact',
-    // Web3Forms access key lives client-side by design
-    access_key: '4d705a31-ec63-40d2-b497-6da0b50a5294',
-    name: '',
-    email: '',
-    phone: '',
+  const [formData, setFormData] = useState(emptyForm);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({
+    type: null,
     message: '',
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>(
-    { type: null, message: '' }
-  );
-
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData((p) => ({ ...p, [name]: value }));
+    setFormData((current) => ({ ...current, [name]: value }));
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -32,17 +29,16 @@ export default function ContactForm() {
     try {
       const { submitForm } = await import('@/lib/form-handler');
       await submitForm({
-        endpoint: '/api/contact',
+        kind: 'contact',
         data: formData,
-        mode: 'web3forms',
-        onSuccess: (res) => {
-          setStatus({ type: 'success', message: res.message || 'Thanks! We will get back to you shortly.' });
-          setFormData({ _form: 'contact', access_key: '4d705a31-ec63-40d2-b497-6da0b50a5294', name: '', email: '', phone: '', message: '' });
+        onSuccess: (result) => {
+          setStatus({ type: 'success', message: result.message });
+          setFormData(emptyForm);
         },
-        onError: (msg) => setStatus({ type: 'error', message: msg }),
+        onError: (message) => setStatus({ type: 'error', message }),
       });
-    } catch (e) {
-      // already handled
+    } catch {
+      // Error state already set by onError.
     } finally {
       setIsSubmitting(false);
     }
@@ -51,7 +47,7 @@ export default function ContactForm() {
   return (
     <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 sm:p-8">
       {status.type && (
-        <div
+        <output
           className={`mb-6 flex items-center gap-3 rounded-lg border p-4 ${
             status.type === 'success'
               ? 'bg-green-50 border-green-200 text-green-800'
@@ -59,61 +55,84 @@ export default function ContactForm() {
           }`}
         >
           {status.type === 'success' ? (
-            <CheckCircle2 className="h-5 w-5" />
+            <CheckCircle2 className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
           ) : (
-            <AlertCircle className="h-5 w-5" />
+            <AlertCircle className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
           )}
           <p className="font-medium">{status.message}</p>
-        </div>
+        </output>
       )}
 
       <form onSubmit={onSubmit} className="space-y-5">
+        <input
+          type="text"
+          name="botcheck"
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+          <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-2">
+            Name *
+          </label>
           <input
+            id="contact-name"
             type="text"
             name="name"
             value={formData.name}
             onChange={onChange}
             required
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-teal-500 focus:ring-2 focus:ring-teal-500"
+            autoComplete="name"
+            className={inputClass}
             placeholder="Your name"
           />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+            <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-2">
+              Email *
+            </label>
             <input
+              id="contact-email"
               type="email"
               name="email"
               value={formData.email}
               onChange={onChange}
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-teal-500 focus:ring-2 focus:ring-teal-500"
+              autoComplete="email"
+              className={inputClass}
               placeholder="you@email.com"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+            <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-700 mb-2">
+              Phone
+            </label>
             <input
+              id="contact-phone"
               type="tel"
               name="phone"
               value={formData.phone}
               onChange={onChange}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-teal-500 focus:ring-2 focus:ring-teal-500"
+              autoComplete="tel"
+              className={inputClass}
               placeholder="04XX XXX XXX"
             />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+          <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-2">
+            Message *
+          </label>
           <textarea
+            id="contact-message"
             name="message"
             value={formData.message}
             onChange={onChange}
             required
             rows={5}
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-teal-500 focus:ring-2 focus:ring-teal-500"
+            className={inputClass}
             placeholder="How can we help?"
           />
         </div>
@@ -124,6 +143,9 @@ export default function ContactForm() {
         >
           {isSubmitting ? 'Sending…' : 'Send Message'}
         </button>
+        <p className="text-xs text-gray-500">
+          Sent securely over HTTPS and delivered to our team by email.
+        </p>
       </form>
     </div>
   );

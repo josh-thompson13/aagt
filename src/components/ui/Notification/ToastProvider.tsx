@@ -123,18 +123,16 @@ export const ToastProvider = ({
 
       {typeof window !== 'undefined' &&
         createPortal(
-          <>
-            {Object.entries(toastsByPosition).map(([pos, positionToasts]) => (
-              <div
-                key={pos}
-                className={cn(styles.toastContainer, positionClasses[pos as ToastPosition])}
-              >
-                {positionToasts.map((toast) => (
-                  <Toast key={toast.id} {...toast} onClose={() => hideToast(toast.id)} />
-                ))}
-              </div>
-            ))}
-          </>,
+          Object.entries(toastsByPosition).map(([pos, positionToasts]) => (
+            <div
+              key={pos}
+              className={cn(styles.toastContainer, positionClasses[pos as ToastPosition])}
+            >
+              {positionToasts.map((toast) => (
+                <Toast key={toast.id} {...toast} onClose={() => hideToast(toast.id)} />
+              ))}
+            </div>
+          )),
           document.body
         )}
     </ToastContext.Provider>

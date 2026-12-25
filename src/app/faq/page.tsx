@@ -1,170 +1,93 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { StructuredData } from '@/components/common/StructuredData';
 import { FAQSystem } from '@/components/content/FAQSystem';
 import { faqs, featuredFAQs } from '@/data/faqs';
-import { getAssetPath } from '@/utils/Helpers';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { AppConfig } from '@/utils/AppConfig';
+import { breadcrumbSchema, faqSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | Private Lending FAQ | AAGT Private Loans',
+  title: 'Frequently Asked Questions | Private Lending FAQ',
   description:
-    "Find answers to common questions about private lending, loan applications, rates, fees, and more. Get expert answers from Australia's leading private lender.",
+    'Answers to common questions about private lending, loan applications, rates, fees, security and eligibility at AAGT Private Loans.',
   keywords:
-    'private lending FAQ, business loan questions, loan application help, private lender questions, lending advice Australia',
-  openGraph: {
-    title: 'FAQ - Your Private Lending Questions Answered | AAGT Private Loans',
-    description:
-      "Get instant answers to your private lending questions. Comprehensive FAQ covering rates, applications, eligibility, and more from Australia's trusted private lender.",
-    type: 'website',
-    images: [
-      {
-        url: getAssetPath('/images/faq-og.jpg'),
-        width: 1200,
-        height: 630,
-        alt: 'AAGT Private Loans - FAQ',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Private Lending FAQ | AAGT Private Loans',
-    description:
-      "Get answers to your private lending questions. Expert advice from Australia's leading private lender.",
-    images: [getAssetPath('/images/faq-og.jpg')],
-  },
-  alternates: {
-    canonical: '/faq',
-  },
+    'private lending FAQ, business loan questions, loan application help, private lender questions, second mortgage FAQ',
+  alternates: { canonical: '/faq' },
 };
 
+const stats = [
+  { value: AppConfig.loanRange.shortLabel, label: 'Loan Range' },
+  { value: 'Same Day', label: 'Approval' },
+  { value: '4 Days', label: 'Settlement' },
+];
+
 export default function FAQPage() {
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: '/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'FAQ',
-        item: '/faq',
-      },
-    ],
-  };
-
-  const faqPageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FinancialService',
-    name: 'AAGT Private Loans',
-    url: '/',
-    logo: getAssetPath('/images/aagt_logo_no_background.png'),
-    description:
-      'Leading Australian private lender providing expert answers and support for business and investment lending',
-    areaServed: 'Australia',
-    knowsAbout: [
-      'Business Loans',
-      'Investment Property Loans',
-      'Private Lending',
-      'Commercial Finance',
-      'Asset Finance',
-    ],
-  };
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'FAQ', url: '/faq' },
+  ];
 
   return (
     <>
-      <StructuredData data={breadcrumbSchema} />
-      <StructuredData data={faqPageSchema} />
-      <StructuredData data={organizationSchema} />
+      <StructuredData data={breadcrumbSchema(breadcrumbs)} />
+      <StructuredData data={faqSchema(faqs)} />
 
       <div className="min-h-screen bg-gray-50">
-        {/* Hero Section */}
+        {/* Hero */}
         <section className="bg-gradient-to-r from-primary-900 to-primary-700 text-white py-16">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center max-w-4xl mx-auto">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">Frequently Asked Questions</h1>
               <p className="text-xl md:text-2xl text-primary-100 mb-8">
-                Get instant answers to your private lending questions from Australia's leading
-                specialists
+                Straight answers about how private lending with {AppConfig.name} works
               </p>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                  <div className="text-3xl font-bold text-white">{faqs.length}+</div>
-                  <div className="text-primary-100">Questions Answered</div>
-                </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                  <div className="text-3xl font-bold text-white">24/7</div>
-                  <div className="text-primary-100">Available</div>
-                </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                  <div className="text-3xl font-bold text-white">Expert</div>
-                  <div className="text-primary-100">Advice</div>
-                </div>
-              </div>
+              <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                    <dd className="text-3xl font-bold text-white">{stat.value}</dd>
+                    <dt className="text-primary-100">{stat.label}</dt>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
 
-        {/* Featured FAQs Preview */}
+        {/* Featured */}
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Most Popular Questions</h2>
-              <p className="text-gray-600">Quick answers to our most frequently asked questions</p>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Most Common Questions</h2>
+              <p className="text-gray-600">Quick answers to the questions we hear most often</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredFAQs.slice(0, 6).map((faq) => (
-                <div
-                  key={faq.id}
-                  className="bg-gray-50 rounded-lg p-6 hover:bg-gray-100 transition-colors"
-                >
+                <article key={faq.id} className="bg-gray-50 rounded-lg p-6">
                   <h3 className="font-semibold text-gray-900 mb-2">{faq.question}</h3>
-                  <p className="text-gray-600 text-sm line-clamp-3">
-                    {faq.answer.substring(0, 120)}...
-                  </p>
-                  <div className="mt-3 text-primary-600 text-sm font-medium">
-                    View full answer →
-                  </div>
-                </div>
+                  <p className="text-gray-600 text-sm">{faq.answer}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Main FAQ System */}
+        {/* Full list */}
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4">
             <FAQSystem faqs={faqs} />
           </div>
         </section>
 
-        {/* Contact Support */}
+        {/* Contact */}
         <section className="bg-primary-900 text-white py-16">
           <div className="max-w-4xl mx-auto text-center px-4">
-            <h2 className="text-3xl font-bold mb-6">Can't Find What You're Looking For?</h2>
+            <h2 className="text-3xl font-bold mb-6">
+              Can&apos;t Find What You&apos;re Looking For?
+            </h2>
             <p className="text-xl text-primary-100 mb-8">
-              Our lending specialists are here to help with personalized answers to your specific
-              questions
+              Our lending specialists can answer questions about your specific situation
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -174,16 +97,16 @@ export default function FAQPage() {
                 Ask a Question
               </Link>
               <a
-                href="tel:+61 461 534 088"
+                href={AppConfig.phoneHref}
                 className="px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-primary-900 transition-colors"
               >
-                Call +61 461 534 088
+                Call {AppConfig.phone}
               </a>
             </div>
 
-            <div className="mt-8 text-sm text-primary-200">
-              <p>Speak to a lending specialist • Monday to Friday 8am-6pm • Same-day response</p>
-            </div>
+            <p className="mt-8 text-sm text-primary-200">
+              {AppConfig.hours}. We respond {AppConfig.responseTime}.
+            </p>
           </div>
         </section>
       </div>

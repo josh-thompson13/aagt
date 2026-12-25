@@ -1,167 +1,52 @@
-# Next.js Project with Tailwind CSS and TypeScript
+# AAGT Private Loans website
 
-A Next.js application built with App Router, Tailwind CSS, and TypeScript.
-
-## Tech Stack
-
-- **Framework**: [Next.js](https://nextjs.org) with App Router support
-- **Type Checking**: [TypeScript](https://www.typescriptlang.org)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com)
-- **Database**: DrizzleORM (compatible with PostgreSQL, SQLite, MySQL)
-- **Offline Development**: PGlite
-- **Internationalization**: [next-intl](https://next-intl-docs.vercel.app/)
-- **Environment Variables**: T3 Env (type-safe)
-- **Forms**: React Hook Form
-- **Validation**: Zod
-- **Linting**: ESLint (with Biome configuration)
-- **Code Formatting**: Prettier
-- **Testing**: Vitest (unit), Playwright (E2E)
-- **Logging**: Pino.js
+Marketing site for AAGT Private Loans, a Queensland-based private lender. Built with Next.js (App Router), TypeScript and Tailwind CSS, exported as a static site and hosted on GitHub Pages at https://aagtpvtloans.com.
 
 ## Requirements
 
-- Node.js 20+ and npm
+- [Bun](https://bun.sh) (do not use npm)
+- Node.js 20 or newer
 
-## Getting Started
+## Getting started
 
-Install dependencies:
-
-```shell
-npm install
+```bash
+bun install
+bun run dev
 ```
 
-Run the development server:
+Open http://localhost:3000.
 
-```shell
-npm run dev
-```
+## Scripts
 
-Open http://localhost:3000 to see the application.
+| Script | Purpose |
+| --- | --- |
+| `bun run dev` | Development server with Turbopack |
+| `bun run build` | Static export to `out/` |
+| `bun run start` | Serve the exported site locally |
+| `bun run lint` | Biome lint and format with fixes |
+| `bun run lint:check` | Biome check without writing |
+| `bun run check-types` | TypeScript type check |
+| `bun run quality` | Lint and type check |
+| `bun run storybook` | Component explorer |
 
-## Project Structure
+## Where things live
 
-```shell
-.
-├── README.md                       # README file
-├── .github                         # GitHub folder
-├── .husky                          # Husky configuration
-├── .storybook                      # Storybook folder
-├── .vscode                         # VSCode configuration
-├── migrations                      # Database migrations
-├── public                          # Public assets folder
-├── src
-│   ├── app                         # Next JS App (App Router)
-│   ├── components                  # React components
-│   ├── libs                        # 3rd party libraries configuration
-│   ├── locales                     # Locales folder (i18n messages)
-│   ├── models                      # Database models
-│   ├── styles                      # Styles folder
-│   ├── templates                   # Templates folder
-│   ├── types                       # Type definitions
-│   ├── utils                       # Utilities folder
-│   └── validations                 # Validation schemas
-├── tests
-│   ├── e2e                         # E2E tests
-│   └── integration                 # Integration tests
-├── tailwind.config.js              # Tailwind CSS configuration
-└── tsconfig.json                   # TypeScript configuration
-```
+- `src/utils/AppConfig.ts` is the single source of truth for contact details, rates, terms, fees and LVRs. Change figures there and every page updates.
+- `src/data/loanProducts.ts` and `src/data/faqs.ts` hold product and FAQ content.
+- `src/app/*` are the routes. Product pages share `src/components/marketing/ProductPage.tsx`.
+- `public/images` holds pre-sized WebP images. Next.js image optimisation is off because the site is a static export, so resize images before adding them (around 1400px wide for content images, quality 75 to 80).
+- `public/og-image.jpg` is the social sharing image used by every page.
 
-## Database
+## Forms
 
-### Schema Management
+The site has no server. The contact and application forms post to Web3Forms, which relays them by email. The access key is public by design and lives in `AppConfig.web3formsKey`; override it with `NEXT_PUBLIC_WEB3FORMS_KEY` if needed.
 
-Database schema is defined in `./src/models/Schema.ts` using Drizzle ORM.
+## Deployment
 
-To modify the schema:
+Pushes to `main` run `.github/workflows/deploy-gh-pages.yml`, which builds the static export with `NEXT_PUBLIC_APP_URL=https://aagtpvtloans.com` and publishes `out/` to GitHub Pages. That variable drives the sitemap, robots file, canonical URLs and Open Graph image URLs, so keep it set in the workflow.
 
-1. Update the schema file
-2. Generate a migration:
-   ```shell
-   npm run db:generate
-   ```
+Copy `.env.example` to `.env.local` for local overrides.
 
-Migrations are automatically applied during the next database interaction.
+## Compliance notes
 
-### Database Studio
-
-Explore your database using Drizzle Studio:
-
-```shell
-npm run db:studio
-```
-
-Then open https://local.drizzle.studio
-
-## Testing
-
-### Unit Tests
-
-Run unit tests with Vitest:
-
-```shell
-npm run test
-```
-
-### E2E Testing
-
-Run end-to-end tests with Playwright:
-
-```shell
-npx playwright install # First time only
-npm run test:e2e
-```
-
-## Build & Production
-
-Generate a production build:
-
-```shell
-npm run build
-```
-
-Test the production build:
-
-```shell
-npm run start
-```
-
-Database migrations are automatically executed during the build process if DATABASE_URL is defined.
-
-## Development Commands
-
-### Bundle Analysis
-
-Analyze JavaScript bundle sizes:
-
-```shell
-npm run build-stats
-```
-
-## Code Standards
-
-The project follows:
-- Conventional Commits specification
-- Biome linting rules
-- TypeScript strict mode
-
-Use the commit helper:
-
-```shell
-npm run commit
-```
-
-## Configuration Files
-
-Key configuration files to customize:
-- `src/utils/AppConfig.ts`: Application configuration
-- `src/templates/BaseTemplate.tsx`: Default theme
-- `next.config.ts`: Next.js configuration
-- `.env`: Environment variables
-
-## License
-
-Licensed under the MIT License, Copyright © 2025
-
-See [LICENSE](LICENSE) for more information.
-# Force rebuild Sat  5 Jul 2025 14:22:03 AEST
+AAGT Private Loans is not licensed by ASIC and lends only to corporate and trustee borrowers for business and investment purposes. Do not add statistics, testimonials or claims to the site that cannot be substantiated, and keep the legal disclaimer in the footer intact.

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion, type Transition } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect, useState } from 'react';
 
@@ -59,7 +59,7 @@ export const PageTransition = ({ children }: PageTransitionProps) => {
         initial={config.initial}
         animate={config.animate}
         exit={config.exit}
-        transition={config.transition as any}
+        transition={config.transition as Transition}
         className="min-h-screen"
       >
         {children}

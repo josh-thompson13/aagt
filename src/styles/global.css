@@ -135,7 +135,9 @@
   .focus-ring:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0891b2;
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 4px #0891b2;
   }
 
   /* Button Styles */
@@ -449,12 +451,12 @@
     @apply relative;
   }
 
-  .tooltip:hover .tooltip-content {
-    @apply opacity-100 visible;
-  }
-
   .tooltip-content {
     @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 invisible transition-opacity duration-200 pointer-events-none;
+  }
+
+  .tooltip:hover .tooltip-content {
+    @apply opacity-100 visible;
   }
 
   /* Dropdown Components */

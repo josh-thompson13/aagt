@@ -1,40 +1,33 @@
+import { AppConfig } from './AppConfig';
+
+/**
+ * Absolute origin for the site, used for the sitemap, robots file, canonical
+ * URLs and Open Graph images. Falls back to the production domain so a build
+ * without NEXT_PUBLIC_APP_URL never emits localhost URLs.
+ */
 export const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_APP_URL) {
-    return process.env.NEXT_PUBLIC_APP_URL;
+    return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, '');
   }
-
-  // GitHub Pages with custom domain
-  if (process.env.GITHUB_ACTIONS && process.env.CUSTOM_DOMAIN) {
-    return `https://${process.env.CUSTOM_DOMAIN}`;
+  if (process.env.NODE_ENV === 'development') {
+    return 'http://localhost:3000';
   }
-
-  if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-
-  return 'http://localhost:3000';
+  return AppConfig.productionUrl;
 };
 
-export const getI18nPath = (url: string) => {
-  return url;
+export const getAbsoluteUrl = (path: string) => {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${getBaseUrl()}${cleanPath}`;
 };
 
+/** Prefixes a public asset path with the configured base path, if any. */
 export const getAssetPath = (path: string) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  
-  // If path already starts with base path, return as is
   if (basePath && path.startsWith(basePath)) {
     return path;
   }
-  
-  // If path is absolute and we have a base path, prepend it
   if (basePath && path.startsWith('/')) {
     return `${basePath}${path}`;
   }
-  
   return path;
 };

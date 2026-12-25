@@ -9,8 +9,8 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-4 text-base leading-7 text-gray-600">
-          Sorry, we couldn’t find the page you’re looking for. It may have been
-          moved, renamed, or no longer exists.
+          Sorry, we couldn’t find the page you’re looking for. It may have been moved, renamed, or
+          no longer exists.
         </p>
         <div className="mt-10 flex items-center justify-center gap-x-4">
           <Link
@@ -19,10 +19,7 @@ export default function NotFound() {
           >
             Go home
           </Link>
-          <Link
-            href="/contact/"
-            className="text-sm font-semibold text-gray-900 hover:underline"
-          >
+          <Link href="/contact/" className="text-sm font-semibold text-gray-900 hover:underline">
             Contact us<span aria-hidden> →</span>
           </Link>
         </div>
@@ -30,4 +27,3 @@ export default function NotFound() {
     </main>
   );
 }
-

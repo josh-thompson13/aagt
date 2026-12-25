@@ -67,6 +67,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
       return undefined;
     }, [isVisible]);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: timer restarts only when visibility or duration change
     useEffect(() => {
       if (isVisible && duration > 0) {
         const startTime = Date.now();
@@ -126,9 +127,10 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
 
             {actions && actions.length > 0 && (
               <div className={styles.actions}>
-                {actions.map((action, index) => (
+                {actions.map((action) => (
                   <button
-                    key={index}
+                    type="button"
+                    key={action.label}
                     className={cn(styles.actionButton, styles[action.variant || 'secondary'])}
                     onClick={action.onClick}
                   >
@@ -141,6 +143,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(
 
           {showCloseButton && (
             <button
+              type="button"
               className={styles.closeButton}
               onClick={handleClose}
               aria-label="Close notification"

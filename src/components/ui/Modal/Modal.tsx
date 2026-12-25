@@ -63,6 +63,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       return undefined;
     }, [isOpen, animationState]);
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: handleClose is stable for the modal lifetime
     useEffect(() => {
       const handleEscape = (event: KeyboardEvent) => {
         if (closeOnEscape && event.key === 'Escape' && isOpen) {
@@ -117,6 +118,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
     );
 
     const modalContent = (
+      // biome-ignore lint/a11y/noStaticElementInteractions: backdrop click-to-close; Escape is handled by a document listener
+      // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users close with Escape or the close button
       <div className={overlayClasses} onClick={handleOverlayClick}>
         <div ref={ref || modalRef} className={modalClasses} {...props}>
           {(title || showCloseButton) && (
