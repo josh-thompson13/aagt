@@ -45,6 +45,8 @@ The site has no server. The contact and application forms post to Web3Forms, whi
 
 Pushes to `main` run `.github/workflows/deploy-gh-pages.yml`, which builds the static export with `NEXT_PUBLIC_APP_URL=https://aagtpvtloans.com` and publishes `out/` to GitHub Pages. That variable drives the sitemap, robots file, canonical URLs and Open Graph image URLs, so keep it set in the workflow.
 
+Do not delete the `CNAME` file in the repository root. GitHub Pages is set to publish from the `main` branch, and removing that file clears the custom domain and takes aagtpvtloans.com offline.
+
 Copy `.env.example` to `.env.local` for local overrides.
 
 ## Compliance notes
