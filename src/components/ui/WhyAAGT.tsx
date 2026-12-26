@@ -50,10 +50,11 @@ export const WhyAAGT = () => {
           viewport={{ once: true }}
         >
           <h2 id="why-aagt-heading" className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Why Choose AAGT Private Loans
+            Why Choose a Non-Bank Private Lender
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            What makes AAGT Private Loans different from traditional lenders
+            Same-day approval, direct decisions and published terms for Australian companies and
+            trustees
           </p>
         </motion.div>
 

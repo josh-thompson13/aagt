@@ -20,17 +20,17 @@ export const PrestigeHero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
             <p className="text-primary-700 font-semibold text-sm uppercase tracking-wider mb-4">
-              Non-bank private lending
+              Gold Coast private lender, Australia-wide
             </p>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              We Say Yes When Banks Say No
-              <span className="block text-primary-700">No Doc, Non Bank, Private Lending</span>
+              Private Business Lender
+              <span className="block text-primary-700">Same-Day Business Loans</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-gray-600 mb-8">
-              Direct lending from {AppConfig.loanRange.label}. No committees, no delays, just
-              straightforward funding decisions.
+              Non-bank private lending from {AppConfig.loanRange.label} for companies and trustees.
+              Same-day approval, no committees, funding Australia-wide from the Gold Coast.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
@@ -94,7 +94,8 @@ export const PrestigeHero = () => {
         <div className="mt-16 text-center">
           <p className="text-gray-600 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6">
             <span>
-              {AppConfig.location.region}-based private lender, funding businesses Australia-wide
+              {AppConfig.location.area} and Brisbane private lender, funding businesses
+              Australia-wide
             </span>
             <a
               href={AppConfig.phoneHref}

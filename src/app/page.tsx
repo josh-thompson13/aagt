@@ -9,12 +9,12 @@ import { getAssetPath } from '@/utils/Helpers';
 import { breadcrumbSchema, organizationSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'AAGT Private Loans | Fast Business Funding Australia',
+  title: 'Private Business Lender Australia | AAGT Private Loans',
   description: AppConfig.description,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AAGT Private Loans | Alternative Business Funding Solutions',
-    description: `Direct business funding from ${AppConfig.loanRange.label}. Same day approval, 4-day settlement. Private lending for Australian businesses and investors.`,
+    title: 'Private Business Lender Australia | AAGT Private Loans',
+    description: `Gold Coast private lender funding companies and trustees from ${AppConfig.loanRange.label}. Same-day approval, 4-day settlement, Australia-wide.`,
     images: [
       {
         url: getAssetPath('/og-image.jpg'),

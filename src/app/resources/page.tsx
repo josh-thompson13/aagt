@@ -7,11 +7,11 @@ import { AppConfig } from '@/utils/AppConfig';
 import { breadcrumbSchema, faqSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Resources | Application Checklist and Lending Guides',
+  title: 'Private Lending Resources Australia',
   description:
-    'Prepare for a private loan application with our checklist, answers to common questions, and a plain-English overview of how private lending differs from the banks.',
+    'Prepare for a private loan with our application checklist, rates overview and a plain-English guide to how non-bank lending differs from the banks.',
   keywords:
-    'private lending resources, loan application checklist, private lending guide, business funding education',
+    'private lending resources, loan application checklist, private lender guide, business loan checklist Australia',
   alternates: { canonical: '/resources' },
 };
 
@@ -94,9 +94,11 @@ export default function ResourcesPage() {
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-primary-900 to-primary-700 py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Resources</h1>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            Private Lending Resources
+          </h1>
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-            What to prepare, what it costs and how private lending differs from the banks
+            What to prepare, what it costs and how a private lender differs from the banks
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -157,7 +159,7 @@ export default function ResourcesPage() {
               id="checklist-heading"
               className="text-3xl md:text-4xl font-bold text-gray-900 mb-6"
             >
-              Application Checklist
+              Business Loan Application Checklist
             </h2>
             <p className="text-lg text-gray-700">
               We do not need full financials or tax returns. Have the following ready and we can
@@ -209,7 +211,7 @@ export default function ResourcesPage() {
               id="differences-heading"
               className="text-3xl md:text-4xl font-bold text-gray-900 mb-6"
             >
-              Private Lending Compared With the Banks
+              Private Lender Compared With the Banks
             </h2>
             <p className="text-lg text-gray-700 max-w-3xl mx-auto">
               Private lending is not a replacement for a bank loan. It is the right tool when you

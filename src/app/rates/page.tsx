@@ -4,15 +4,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { LazyImage } from '@/components/common/LazyImage';
 import { StructuredData } from '@/components/common/StructuredData';
-import { AppConfig } from '@/utils/AppConfig';
+import { AppConfig, formatRate } from '@/utils/AppConfig';
 import { getAssetPath } from '@/utils/Helpers';
 import { breadcrumbSchema, loanProductSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Rates & Fees | Private Loan Rates and Terms',
-  description: `Private loan rates from ${AppConfig.rates.business}% p.a., terms of ${AppConfig.terms.label}, and a full fee schedule. Compare our approach with major banks.`,
+  title: 'Private Loan Rates Australia',
+  description: `Private loan rates from ${AppConfig.rates.business}% p.a., terms of ${AppConfig.terms.label}, and a full fee schedule from a Gold Coast non-bank lender.`,
   keywords:
-    'private loan rates Australia, business loan interest rates, private lending fees, second mortgage rates, loan comparison',
+    'private loan rates Australia, business loan interest rates, private lending fees, second mortgage rates, non-bank lender rates Gold Coast',
   alternates: { canonical: '/rates' },
 };
 
@@ -124,13 +124,14 @@ export default function RatesTermsPage() {
               </p>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Competitive Rates
-                <span className="block text-primary-700">Published Fees</span>
+                Private Loan Rates
+                <span className="block text-primary-700">and Published Fees</span>
               </h1>
 
               <p className="text-xl md:text-2xl text-gray-600 mb-8">
-                Straightforward private lending with rates from {AppConfig.rates.business}% p.a.,
-                terms of {AppConfig.terms.label}, and every fee listed on this page.
+                Non-bank private lending with rates from {AppConfig.rates.business}% p.a., terms of{' '}
+                {AppConfig.terms.label}, and every fee listed on this page. Same-day approval for
+                companies and trustees Australia-wide.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
@@ -217,7 +218,7 @@ export default function RatesTermsPage() {
               id="current-rates"
               className="text-4xl md:text-5xl font-light mb-4 text-center text-white"
             >
-              Current Loan Rates
+              Current Private Loan Rates
             </h2>
             <div className="flex justify-center">
               <p className="text-primary-100 font-light max-w-2xl text-center">
@@ -238,7 +239,7 @@ export default function RatesTermsPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">{loan.type}</h3>
                   <p className="text-gray-600 mb-4">{loan.purpose}</p>
                   <div className="text-3xl font-bold text-primary-700 mb-2">
-                    From {loan.rate.toFixed(2)}% p.a.
+                    From {formatRate(loan.rate)}% p.a.
                   </div>
                   <div className="text-lg text-gray-700 font-medium">
                     {AppConfig.loanRange.label}
@@ -320,9 +321,10 @@ export default function RatesTermsPage() {
           </div>
 
           <p className="mt-6 text-sm text-gray-600">
-            Because every loan is secured by a first or second mortgage, you must engage your own
-            solicitor to witness our documents and provide independent legal advice. Their fees are
-            payable by you.
+            Exceptional complex circumstances may result in additional fees. Every loan is secured
+            by a first or second mortgage, consequently you must engage your own solicitor to
+            witness our documents and provide independent legal advice. Their fees are payable by
+            you.
           </p>
         </div>
       </section>

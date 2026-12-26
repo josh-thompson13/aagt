@@ -9,10 +9,10 @@ import { getAssetPath } from '@/utils/Helpers';
 import { breadcrumbSchema, faqSchema, organizationSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'About AAGT Private Loans | Direct Private Lender',
-  description: `AAGT Private Loans is a ${AppConfig.location.region}-based direct private lender funding Australian businesses and investors from ${AppConfig.loanRange.label}. Learn how we lend and why borrowers choose us.`,
+  title: 'About Our Gold Coast Private Lender',
+  description: `Gold Coast private lender funding companies and trustees from ${AppConfig.loanRange.label}. Same-day decisions Australia-wide, including Brisbane.`,
   keywords:
-    'AAGT private loans about, direct business lender, private lending specialists, alternative business funding, Queensland private lender',
+    'about AAGT private loans, Gold Coast private lender, direct business lender, non-bank lender Queensland, Brisbane private lending',
   alternates: { canonical: '/about' },
 };
 
@@ -69,14 +69,13 @@ export default function About() {
               </p>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Direct Private Lending
-                <span className="block text-primary-700">For Australian Business</span>
+                Direct Private Lender
+                <span className="block text-primary-700">Gold Coast and Australia-Wide</span>
               </h1>
 
               <p className="text-xl md:text-2xl text-gray-600 mb-8">
-                A {AppConfig.location.region}-based private lender funding businesses and investors
-                Australia-wide with same day decisions, published rates and a straightforward
-                process.
+                A Gold Coast private lender funding companies and trustees Australia-wide, including
+                Brisbane, with same-day decisions, published rates and a straightforward process.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
@@ -157,7 +156,7 @@ export default function About() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
             <h2 className="text-4xl md:text-5xl font-light mb-4 text-center text-white">
-              Our Purpose and Approach
+              How Our Private Lending Works
             </h2>
             <div className="flex justify-center">
               <p className="text-primary-100 font-light max-w-2xl text-center">

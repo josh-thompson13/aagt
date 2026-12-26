@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { AppConfig } from '@/utils/AppConfig';
+import { AppConfig, formatRate } from '@/utils/AppConfig';
 
 export const rateCards = [
   {
@@ -36,7 +36,7 @@ export const RatesOverview = () => {
             id="rates-overview-heading"
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
           >
-            Rates at a Glance
+            Private Loan Rates at a Glance
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Indicative starting rates for loans of {AppConfig.loanRange.label} with terms of{' '}
@@ -53,7 +53,7 @@ export const RatesOverview = () => {
             >
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{card.title}</h3>
               <p className="text-4xl font-bold text-primary-700 mb-1">
-                From {card.rate.toFixed(2)}%{' '}
+                From {formatRate(card.rate)}%{' '}
                 <span className="text-base font-medium text-gray-500">p.a.</span>
               </p>
               <p className="text-sm text-gray-600">{card.lvr}</p>

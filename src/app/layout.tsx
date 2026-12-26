@@ -17,12 +17,12 @@ const GTM_ID = 'GTM-WQS8MSDR';
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: 'AAGT Private Loans | Fast Business Funding Australia',
+    default: 'Private Business Lender Australia | AAGT Private Loans',
     template: '%s | AAGT Private Loans',
   },
   description: AppConfig.description,
   keywords:
-    'private loans Australia, business loans fast approval, private lending Queensland, same day loan approval, bank rejected loan alternative, quick business funding, second mortgage lender, 4 day loan settlement, private funder direct',
+    'private lender Australia, non-bank lender, business loans same day approval, private lending Gold Coast, Brisbane business loans, second mortgage lender, property investment loans, Australia-wide private funding',
   icons: {
     icon: [
       { url: getAssetPath('/favicon-16x16.png'), sizes: '16x16', type: 'image/png' },
