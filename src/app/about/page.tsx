@@ -41,7 +41,7 @@ const faqs = [
   {
     question: 'Who can borrow from AAGT?',
     answer:
-      'We lend to companies, incorporated bodies and trustees for business and investment purposes. We do not provide personal or consumer loans. Every loan is secured by a first or second mortgage over Australian real estate.',
+      'We lend to companies, incorporated bodies and trustees for any business or investment purpose. Every loan is secured by a first or second mortgage over Australian real estate.',
   },
 ];
 
