@@ -2,7 +2,7 @@ export const dynamic = 'force-static';
 
 export async function generateMetadata() {
   return {
-    title: 'Privacy Policy | AAGT Private Loans',
+    title: 'Privacy Policy',
     description: 'Privacy policy for AAGT Private Loans.',
     alternates: { canonical: '/privacy-policy' },
   };

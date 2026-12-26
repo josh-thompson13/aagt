@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { LazyImage } from '@/components/common/LazyImage';
 import { StructuredData } from '@/components/common/StructuredData';
 import type { LoanProduct } from '@/types/content';
-import { AppConfig, formatAud } from '@/utils/AppConfig';
+import { AppConfig, formatAud, formatRate } from '@/utils/AppConfig';
 import { getAssetPath } from '@/utils/Helpers';
 import { breadcrumbSchema, loanProductSchema } from '@/utils/structuredData';
 
@@ -208,7 +208,7 @@ export const ProductPage = ({
                   </div>
                   <div className="text-xs text-gray-600">Rate from</div>
                   <div className="font-bold text-gray-900 text-sm">
-                    {product.minRate.toFixed(2)}% p.a.
+                    {formatRate(product.minRate)}% p.a.
                   </div>
                 </div>
                 <div className="text-center">

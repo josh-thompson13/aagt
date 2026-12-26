@@ -5,10 +5,10 @@ import { loanProducts } from '@/data/loanProducts';
 import { AppConfig } from '@/utils/AppConfig';
 
 export const metadata: Metadata = {
-  title: 'Second Mortgages | Equity Release Without Refinancing',
-  description: `Second mortgage loans from ${AppConfig.loanRange.label} at up to ${AppConfig.lvr.secondMortgageCombined}% combined LVR. Keep your existing first mortgage. Rates from ${AppConfig.rates.secondMortgage}% p.a., same day approval.`,
+  title: 'Second Mortgage Lender Australia',
+  description: `Second mortgages from ${AppConfig.loanRange.label} up to ${AppConfig.lvr.secondMortgageCombined}% combined LVR. Keep your first mortgage. Same-day approval, rates from ${AppConfig.rates.secondMortgage}% p.a.`,
   keywords:
-    'second mortgage lender Australia, second mortgage business loan, equity release private lender, caveat loan, second mortgage Queensland',
+    'second mortgage lender Australia, second mortgages, equity release private lender, second mortgage Gold Coast, Brisbane second mortgage, caveat loan',
   alternates: { canonical: '/second-mortgages' },
 };
 
@@ -21,10 +21,10 @@ export default function SecondMortgagesPage() {
     <ProductPage
       product={product}
       breadcrumbName="Second Mortgages"
-      eyebrow="Equity release"
+      eyebrow="Private second mortgage lending"
       headline="Second Mortgages"
       subHeadline="Keep Your First Mortgage"
-      intro="Release the equity locked in property you already own without disturbing your existing bank loan. Fast, secured funding for business and investment needs."
+      intro="Release equity locked in property you already own without disturbing your existing bank loan. Fast, secured funding for business and investment needs Australia-wide."
       heroImage={{
         src: '/images/ryoji-iwata-wUZjnOv7t0g.webp',
         alt: 'Business person walking across a pedestrian crossing',
@@ -40,7 +40,7 @@ export default function SecondMortgagesPage() {
         { icon: Target, text: 'No Refinance Required', color: 'bg-purple-500' },
       ]}
       purposesHeading={['Unlock Equity', 'Without Refinancing']}
-      purposesIntro="Refinancing a good first mortgage to release equity can be slow and expensive. A second mortgage sits behind your existing lender so you can access capital quickly and repay when your exit is complete."
+      purposesIntro="Refinancing a good first mortgage to release equity can be slow and expensive. A second mortgage from a private lender sits behind your existing lender so you can access capital quickly and repay when your exit is complete."
       purposes={[
         'Working capital and cash flow shortfalls',
         'ATO and other tax debts',

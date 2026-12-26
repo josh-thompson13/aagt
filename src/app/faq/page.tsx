@@ -7,11 +7,11 @@ import { AppConfig } from '@/utils/AppConfig';
 import { breadcrumbSchema, faqSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | Private Lending FAQ',
+  title: 'Private Lending FAQ Australia',
   description:
-    'Answers to common questions about private lending, loan applications, rates, fees, security and eligibility at AAGT Private Loans.',
+    'Answers about private lending, same-day approval, rates, fees, security and eligibility for company and trustee borrowers at AAGT Private Loans.',
   keywords:
-    'private lending FAQ, business loan questions, loan application help, private lender questions, second mortgage FAQ',
+    'private lending FAQ, private lender questions, business loan FAQ Australia, second mortgage FAQ, non-bank lender questions',
   alternates: { canonical: '/faq' },
 };
 
@@ -37,9 +37,10 @@ export default function FAQPage() {
         <section className="bg-gradient-to-r from-primary-900 to-primary-700 text-white py-16">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center max-w-4xl mx-auto">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Frequently Asked Questions</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">Private Lending FAQ</h1>
               <p className="text-xl md:text-2xl text-primary-100 mb-8">
-                Straight answers about how private lending with {AppConfig.name} works
+                Straight answers about business loans, investment loans and second mortgages with{' '}
+                {AppConfig.name}
               </p>
 
               <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
@@ -58,8 +59,12 @@ export default function FAQPage() {
         <section className="py-12 bg-white">
           <div className="max-w-7xl mx-auto px-4">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Most Common Questions</h2>
-              <p className="text-gray-600">Quick answers to the questions we hear most often</p>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                Common Private Lender Questions
+              </h2>
+              <p className="text-gray-600">
+                Quick answers on approval, rates, security and eligibility
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

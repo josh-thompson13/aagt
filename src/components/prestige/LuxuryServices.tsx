@@ -52,11 +52,12 @@ export const LuxuryServices = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-16">
           <h2 className="text-4xl md:text-5xl font-light mb-4 text-center text-white">
-            Our Funding Solutions
+            Business, Investment and Second Mortgage Loans
           </h2>
           <div className="flex justify-center">
             <p className="text-primary-100 font-light max-w-2xl text-center">
-              Non-bank lending for business owners and investors who need quick, flexible funding
+              Non-bank lending for companies and trustees who need same-day approval and flexible
+              funding Australia-wide
             </p>
           </div>
         </div>

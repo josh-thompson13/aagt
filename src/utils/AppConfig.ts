@@ -8,7 +8,7 @@ export const AppConfig = {
   legalName: 'AAGT Private Loans atf the AAGT Trust',
   abn: '43 730 708 783',
   description:
-    'Direct business funding from $150,000 to $10,000,000. Fast approvals, competitive rates, and flexible terms.',
+    'Gold Coast private lender for Australian companies and trustees. Business loans, investment loans and second mortgages with same-day approval, Australia-wide.',
   tagline: 'Non-bank private lending for Australian businesses and investors',
   mission: 'Making business and investment funding accessible and straightforward',
   slogan: 'DREAM LESS, DO MORE',
@@ -44,8 +44,8 @@ export const AppConfig = {
     shortLabel: '$150K – $10M',
   },
   rates: {
-    business: 7.95,
-    investment: 7.95,
+    business: 9.5,
+    investment: 9.5,
     secondMortgage: 15.95,
     ceiling: 16.95,
   },
@@ -60,7 +60,7 @@ export const AppConfig = {
   },
   fees: {
     application: 'Nil',
-    establishment: '1% of the loan amount (capped at $5,000)',
+    establishment: '1% of the loan amount',
     ongoing: 'Nil',
     earlyExit: 'Nil',
     thirdParty: 'Valuation, legal and government charges, disclosed before you commit',
@@ -86,3 +86,6 @@ export const formatAud = (amount: number) =>
     currency: 'AUD',
     maximumFractionDigits: 0,
   }).format(amount);
+
+/** Display a rate without trailing zeros: 9.5 → "9.5", 15.95 → "15.95". */
+export const formatRate = (rate: number) => Number.parseFloat(rate.toFixed(2)).toString();

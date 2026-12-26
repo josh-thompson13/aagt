@@ -2,7 +2,7 @@ export const dynamic = 'force-static';
 
 export async function generateMetadata() {
   return {
-    title: 'Terms and Conditions | AAGT Private Loans',
+    title: 'Terms and Conditions',
     description: 'Terms and conditions for AAGT Private Loans.',
     alternates: { canonical: '/terms-and-conditions' },
   };

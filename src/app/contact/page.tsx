@@ -20,7 +20,7 @@ import { getAssetPath } from '@/utils/Helpers';
 import { breadcrumbSchema, organizationSchema } from '@/utils/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | AAGT Private Loans',
+  title: 'Contact Us',
   description: `Contact AAGT Private Loans about business and investment funding from ${AppConfig.loanRange.label}. Call ${AppConfig.phone}, email, or send a message. We respond ${AppConfig.responseTime}.`,
   keywords:
     'contact AAGT private loans, business loan contact, private lending enquiry, loan specialist contact, business funding help',
