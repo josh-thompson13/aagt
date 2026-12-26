@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { resourceArticles } from '@/data/resourceArticles';
 import { getBaseUrl } from '@/utils/Helpers';
 
 export const dynamic = 'force-static';
@@ -18,6 +19,11 @@ const routes: Array<{
   { path: '/contact/', priority: 0.7, changeFrequency: 'yearly' },
   { path: '/faq/', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/resources/', priority: 0.5, changeFrequency: 'monthly' },
+  ...resourceArticles.map((article) => ({
+    path: `${article.path}/`,
+    priority: 0.6,
+    changeFrequency: 'monthly' as const,
+  })),
   { path: '/privacy-policy/', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/terms-and-conditions/', priority: 0.3, changeFrequency: 'yearly' },
 ];

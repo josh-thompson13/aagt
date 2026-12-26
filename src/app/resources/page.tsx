@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/common/StructuredData';
 import { featuredFAQs } from '@/data/faqs';
+import { resourceArticles } from '@/data/resourceArticles';
 import { AppConfig } from '@/utils/AppConfig';
 import { breadcrumbSchema, faqSchema } from '@/utils/structuredData';
 
@@ -141,6 +142,38 @@ export default function ResourcesPage() {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{tool.title}</h3>
                 <p className="text-gray-600">{tool.description}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section className="py-20 bg-gray-50" aria-labelledby="guides-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 id="guides-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              Private Lending Guides
+            </h2>
+            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
+              Plain-English articles for company directors and brokers on approval, eligibility,
+              second mortgages and how we lend Australia-wide from the Gold Coast.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {resourceArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={article.path}
+                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200"
+              >
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{article.title}</h3>
+                <p className="text-gray-600 mb-4">{article.excerpt}</p>
+                <span className="inline-flex items-center text-primary-700 font-semibold">
+                  Read the guide
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>

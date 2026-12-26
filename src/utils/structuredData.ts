@@ -70,6 +70,40 @@ export const loanProductSchema = (loan: {
   },
 });
 
+export const articleSchema = (article: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.headline,
+  description: article.description,
+  url: getAbsoluteUrl(article.url),
+  mainEntityOfPage: getAbsoluteUrl(article.url),
+  datePublished: article.datePublished,
+  dateModified: article.dateModified,
+  inLanguage: 'en-AU',
+  image: getAbsoluteUrl('/og-image.jpg'),
+  author: {
+    '@type': 'Organization',
+    name: AppConfig.name,
+    url: getAbsoluteUrl('/'),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: AppConfig.name,
+    legalName: AppConfig.legalName,
+    url: getAbsoluteUrl('/'),
+    logo: {
+      '@type': 'ImageObject',
+      url: getAbsoluteUrl('/images/aagt-logo.png'),
+    },
+  },
+});
+
 export const faqSchema = (questions: Array<{ question: string; answer: string }>) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
