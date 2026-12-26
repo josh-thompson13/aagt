@@ -39,11 +39,8 @@ export default function NonBankCommercialLoansPage() {
           {AppConfig.name}, a direct private lender using its own funds.
         </p>
         <p>
-          Private commercial lending in Australia is a commercial product. {AppConfig.name} is not
-          licensed by ASIC and does not hold an Australian Credit Licence. We lend only for business
-          and investment purposes, to companies, incorporated bodies and trustees. We do not provide
-          personal, domestic or household loans, and we do not lend to natural persons borrowing in
-          their own name.
+          Private commercial lending in Australia is funding for a company, incorporated body or
+          trustee. {AppConfig.name} lends for business and investment purposes to those borrowers.
         </p>
       </section>
 
@@ -55,15 +52,10 @@ export default function NonBankCommercialLoansPage() {
           <li>An incorporated body borrowing for business or investment.</li>
           <li>A trustee borrowing for a trust’s business or investment activity.</li>
         </ul>
-        <p className="mb-4">
-          The common thread is a corporate or trustee borrower, Australian real estate available as
-          first or second mortgage security, a clear purpose and a realistic exit. That is the
-          published eligibility position on this site. Each application is still assessed on its
-          merits.
-        </p>
         <p>
-          This lending does not suit a person seeking a home loan, a personal loan or funds for
-          household spending. Those are consumer purposes. They sit outside what we offer.
+          The application also needs Australian real estate available as first or second mortgage
+          security, a clear purpose and a realistic exit. Each application is assessed on its
+          merits.
         </p>
       </section>
 
@@ -72,39 +64,32 @@ export default function NonBankCommercialLoansPage() {
           Purposes a company or trustee may fund
         </h2>
         <p className="mb-4">
-          We lend for any worthwhile business or investment purpose. Typical uses already described
-          on this site include:
+          We lend for any worthwhile business or investment purpose, including:
         </p>
-        <ul className="list-disc pl-6 space-y-2 mb-4">
+        <ul className="list-disc pl-6 space-y-2">
           <li>Business expansion, equipment and acquisitions.</li>
           <li>Working capital and tax debts.</li>
           <li>Commercial property purchases and investment property held by a company or trust.</li>
           <li>Development stages, bridging between purchase and sale, and second mortgages.</li>
         </ul>
-        <p>
-          Off-the-plan purchase funding is not offered. If the purpose is personal rather than
-          business or investment, we cannot assist.
-        </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          How a direct lender differs in practice
+          How a direct lender works in practice
         </h2>
         <p className="mb-4">
-          Because we lend our own funds, decisions are made in-house. We publish{' '}
-          {AppConfig.turnaround.approval.toLowerCase()} approval and settlement typically within{' '}
+          Because we lend our own funds, decisions are made in-house. We can approve a complete
+          application on the same day, and settlement typically follows within{' '}
           {AppConfig.turnaround.settlement.toLowerCase()} of approval once documents are signed.
-          Documentation is limited to identification, entity details, security, purpose and exit,
-          rather than a full bank financial pack.
+          Documentation covers identification, entity details, security, purpose and exit.
         </p>
         <p>
-          Published loans range from {AppConfig.loanRange.label}. Terms are short,{' '}
-          {AppConfig.terms.label}. Business and investment rates start from{' '}
-          {AppConfig.rates.business}% p.a. The establishment fee is {AppConfig.fees.establishment},
-          with no cap. There is no application fee, no ongoing monthly fee and no early exit fee.
-          Third-party costs such as valuation, legal and government charges are disclosed before you
-          commit.
+          Loans range from {AppConfig.loanRange.label}. Terms are {AppConfig.terms.label}. Business
+          and investment rates start from {AppConfig.rates.business}% p.a. The establishment fee is{' '}
+          {AppConfig.fees.establishment}, with no cap. There is no application fee, no ongoing
+          monthly fee and no early exit fee. Third-party costs such as valuation, legal and
+          government charges are disclosed before you commit.
         </p>
       </section>
 

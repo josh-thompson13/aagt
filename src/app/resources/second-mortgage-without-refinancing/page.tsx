@@ -10,7 +10,7 @@ export default function SecondMortgageWithoutRefinancingPage() {
     <ResourceArticle
       slug="second-mortgage-without-refinancing"
       eyebrow="Second mortgage business loans"
-      intro="Borrowers and brokers can release equity for working capital or a short bridge while the existing first mortgage stays in place. A second mortgage sits behind the current lender instead of replacing it."
+      intro="Borrowers and brokers can release equity for working capital or a short bridge while the existing first mortgage stays in place. A second mortgage sits behind the current lender."
       relatedLinks={[
         {
           href: '/second-mortgages',
@@ -20,7 +20,7 @@ export default function SecondMortgageWithoutRefinancingPage() {
         {
           href: '/rates',
           label: 'Rates and fees',
-          description: `Second mortgage rates from ${formatRate(AppConfig.rates.secondMortgage)}% p.a., with published fees.`,
+          description: `Second mortgage rates from ${formatRate(AppConfig.rates.secondMortgage)}% p.a., with the fee schedule.`,
         },
         {
           href: '/contact',
@@ -31,17 +31,17 @@ export default function SecondMortgageWithoutRefinancingPage() {
     >
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Why refinance the first mortgage at all?
+          Keeping a first mortgage that is working
         </h2>
         <p className="mb-4">
-          Many companies already have a first mortgage that is working. The rate, the remaining term
-          or the lender relationship may be worth keeping. The problem is often a shorter need:
-          working capital, a tax debt, a deposit, or a bridge until a sale or refinance completes.
+          Many companies already have a first mortgage that suits them. The rate, the remaining term
+          or the lender relationship may be worth keeping. The need is often shorter: working
+          capital, a tax debt, a deposit, or a bridge until a sale or refinance completes.
           Refinancing the whole first mortgage to release equity can disturb a facility the company
           wants to keep, and it can take longer than the deadline allows.
         </p>
         <p>
-          A second mortgage business loan is a different structure. The existing first mortgage
+          A second mortgage business loan uses a different structure. The existing first mortgage
           stays in place. A second mortgage lender in Australia registers behind that first lender
           and advances funds against remaining equity, up to a combined loan-to-value limit.
         </p>
@@ -52,7 +52,7 @@ export default function SecondMortgageWithoutRefinancingPage() {
         <p className="mb-4">
           {AppConfig.name} lends to companies, incorporated bodies and trustees. A second mortgage
           is secured over Australian residential or commercial property that already has a first
-          mortgage. We publish second mortgages up to {AppConfig.lvr.secondMortgageCombined}%
+          mortgage. Second mortgages are available up to {AppConfig.lvr.secondMortgageCombined}%
           combined LVR, taking the existing first mortgage into account.
         </p>
         <p className="mb-4">
@@ -71,7 +71,7 @@ export default function SecondMortgageWithoutRefinancingPage() {
 
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Working capital without disturbing the first loan
+          Working capital while the first loan stays in place
         </h2>
         <p className="mb-4">
           Working capital is a common reason to release equity without refinancing. A company may
@@ -79,10 +79,10 @@ export default function SecondMortgageWithoutRefinancingPage() {
           operating need while a receivable, sale or refinance is still ahead.
         </p>
         <p>
-          Because the first mortgage remains, the company does not have to reopen that facility
-          merely to access a smaller amount of equity. The second mortgage is a separate, short-term
-          loan with its own purpose and exit. Interest-only repayments are standard, and interest
-          can be capitalised where the security value allows.
+          Because the first mortgage remains, the company can access equity without reopening that
+          facility. The second mortgage is a separate, short-term loan with its own purpose and
+          exit. Interest-only repayments are standard, and interest can be capitalised where the
+          security value allows.
         </p>
       </section>
 
@@ -91,14 +91,14 @@ export default function SecondMortgageWithoutRefinancingPage() {
           A short bridge while the first mortgage stays
         </h2>
         <p className="mb-4">
-          A bridge is another fit. The company may be waiting on a property sale, a contracted
-          settlement or a later refinance, and needs funds before that exit arrives. A second
-          mortgage can fund that interval without requiring the first lender to refinance first.
+          A bridge is another common use. The company may be waiting on a property sale, a
+          contracted settlement or a later refinance, and needs funds before that exit arrives. A
+          second mortgage can fund that interval while the first lender stays in place.
         </p>
         <p>
-          The exit still has to be clear. We need to see how the second mortgage will be repaid,
-          whether by sale, refinance or another identified business event. A short bridge without a
-          repayment path is not a complete application.
+          The exit still needs to be clear. We need to see how the second mortgage will be repaid,
+          whether by sale, refinance or another identified business event. A complete application
+          includes that repayment path.
         </p>
       </section>
 
@@ -112,20 +112,20 @@ export default function SecondMortgageWithoutRefinancingPage() {
           <li>The exit strategy, and whether first-mortgagee consent is likely to be required.</li>
         </ul>
         <p>
-          We offer {AppConfig.turnaround.approval.toLowerCase()} approval on a complete file and
-          settlement typically within {AppConfig.turnaround.settlement.toLowerCase()} of approval
-          once the solicitor has witnessed the documents. Independent legal advice is required.
+          We can approve a complete file on the same day, and settlement typically follows within{' '}
+          {AppConfig.turnaround.settlement.toLowerCase()} of approval once the solicitor has
+          witnessed the documents. Independent legal advice is required.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">Next steps</h2>
         <p>
-          Read the product page for{' '}
+          Read the product details for{' '}
           <Link href="/second-mortgages" className="text-primary-700 font-semibold hover:underline">
             second mortgages
           </Link>
-          , check published figures on{' '}
+          , check current figures on{' '}
           <Link href="/rates" className="text-primary-700 font-semibold hover:underline">
             rates and fees
           </Link>

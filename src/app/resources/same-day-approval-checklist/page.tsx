@@ -20,7 +20,7 @@ const securityItems = [
 ];
 
 const purposeItems = [
-  'The loan amount required, within the published range',
+  `The loan amount required, from ${AppConfig.loanRange.label}`,
   'The date funds are needed',
   'The business or investment purpose of the loan',
   'How the loan will be repaid, including the exit strategy',
@@ -51,15 +51,13 @@ export default function SameDayApprovalChecklistPage() {
       ]}
     >
       <section>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          What same-day approval actually means
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">What same-day approval means</h2>
         <p className="mb-4">
-          {AppConfig.name} publishes {AppConfig.turnaround.approval.toLowerCase()} approval because
-          we lend our own funds and decide in-house. Business loan approval time still depends on
-          the file in front of us. A same-day decision is realistic when the corporate borrower, the
-          security and the purpose are clear. It is not realistic when those details are missing,
-          inconsistent or still being gathered.
+          {AppConfig.name} can approve a complete application on the same day because we lend our
+          own funds and decide in-house. Business loan approval time still depends on the file in
+          front of us. A same-day decision is realistic when the corporate borrower, the security
+          and the purpose are clear. If those details are missing, inconsistent or still being
+          gathered, the decision waits until the file is complete.
         </p>
         <p>
           We do not need full financial statements or tax returns to assess an application. We do
@@ -74,7 +72,7 @@ export default function SameDayApprovalChecklistPage() {
         <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Company and trustee details</h2>
         <p className="mb-4">
           We lend to companies, incorporated bodies and trustees. The application should name the
-          borrowing entity, not only the people behind it.
+          borrowing entity as well as the people who act for it.
         </p>
         <ul className="list-disc pl-6 space-y-2">
           {companyItems.map((item) => (
@@ -87,7 +85,7 @@ export default function SameDayApprovalChecklistPage() {
         <h2 className="text-2xl font-bold text-gray-900 mb-4">2. Security details</h2>
         <p className="mb-4">
           Every loan is secured by a first or second mortgage over Australian real estate.
-          Additional assets can support an application. They cannot replace real estate security.
+          Additional assets can support an application, and real estate security is still required.
           First mortgage loans are available up to {AppConfig.lvr.firstMortgage}% of the property
           value. Second mortgages are available up to {AppConfig.lvr.secondMortgageCombined}%
           combined LVR.
@@ -112,9 +110,8 @@ export default function SameDayApprovalChecklistPage() {
           ))}
         </ul>
         <p>
-          Published loans range from {AppConfig.loanRange.label} with terms of{' '}
-          {AppConfig.terms.label}. Tell us the amount and the date funds are needed so the
-          assessment matches the actual deadline.
+          Loans range from {AppConfig.loanRange.label} with terms of {AppConfig.terms.label}. Tell
+          us the amount and the date funds are needed so the assessment matches the actual deadline.
         </p>
       </section>
 
@@ -139,9 +136,9 @@ export default function SameDayApprovalChecklistPage() {
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">After a same-day decision</h2>
         <p>
-          Approval is not settlement. Once we approve, we prepare the loan documents, your solicitor
-          witnesses them and provides independent legal advice, and settlement follows. Have the
-          checklist ready, then use our{' '}
+          Approval comes before settlement. Once we approve, we prepare the loan documents, your
+          solicitor witnesses them and provides independent legal advice, and settlement follows.
+          Have the checklist ready, then use our{' '}
           <Link href="/business-loans" className="text-primary-700 font-semibold hover:underline">
             business loans
           </Link>{' '}
@@ -153,7 +150,7 @@ export default function SameDayApprovalChecklistPage() {
           <Link href="/resources" className="text-primary-700 font-semibold hover:underline">
             resources
           </Link>{' '}
-          page for the shorter application checklist.
+          page for the application checklist and other guides.
         </p>
       </section>
     </ResourceArticle>

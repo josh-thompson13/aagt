@@ -104,8 +104,8 @@ export const ResourceArticle = ({
 
           <p className="mt-10 text-sm text-gray-600">
             {AppConfig.name} is a commercial lender that is not licensed by ASIC and does not hold
-            an Australian Credit Licence. We lend only for business and investment purposes. This
-            article is general information, not financial advice. Published terms are on our{' '}
+            an Australian Credit Licence. We lend for business and investment purposes. This article
+            is general information and is not financial advice. Current terms are on our{' '}
             <Link href="/rates" className="text-primary-700 font-semibold hover:text-primary-800">
               rates and fees
             </Link>{' '}

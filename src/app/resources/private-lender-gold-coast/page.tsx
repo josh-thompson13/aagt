@@ -30,37 +30,33 @@ export default function PrivateLenderGoldCoastPage() {
       ]}
     >
       <section>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          A Broadbeach lender, not a branch network
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">Based in Broadbeach</h2>
         <p className="mb-4">
           {AppConfig.name} operates from {AppConfig.location.locality}, {AppConfig.location.area},{' '}
-          {AppConfig.location.region}. That is our only location. We do not operate branches in
-          Brisbane, Sydney or other cities. Borrowers and brokers deal with us by phone, email or
-          the online application, during {AppConfig.hours}.
+          {AppConfig.location.region}. Borrowers and brokers deal with us by phone, email or the
+          online application, during {AppConfig.hours}.
         </p>
         <p>
-          Local presence still matters. Company directors on the Gold Coast can speak with a private
-          lender that is based in the same region, understands commercial and investment property
-          used as security, and can assess a complete file without sending it through a distant
-          credit committee.
+          Company directors on the Gold Coast can speak with a private lender based in the same
+          region. We assess commercial and investment property used as security, and a complete file
+          can be decided in-house.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          Private lender Brisbane and private lender Sydney searches
+          Funding companies in Brisbane, Sydney and across Australia
         </h2>
         <p className="mb-4">
-          Directors and brokers in Brisbane or Sydney often search for a private lender near them.
-          Distance is less important than whether the lender can take Australian real estate as
-          security and deal with a company or trustee borrower. We fund those borrowers
-          Australia-wide, including Brisbane and Sydney, from our Broadbeach base.
+          Directors and brokers in Brisbane or Sydney often look for a private lender who can move
+          quickly. What matters is whether the lender can take Australian real estate as security
+          and deal with a company or trustee borrower. We fund those borrowers Australia-wide,
+          including Brisbane and Sydney, from Broadbeach.
         </p>
         <p>
           The security property can be in Queensland, New South Wales or elsewhere in Australia. The
-          borrower still needs to be a company, incorporated body or trustee, and the purpose still
-          needs to be business or investment. We do not lend for personal or consumer purposes.
+          borrower is a company, incorporated body or trustee, and the purpose is business or
+          investment.
         </p>
       </section>
 
@@ -70,9 +66,9 @@ export default function PrivateLenderGoldCoastPage() {
         </h2>
         <p className="mb-4">
           A company can apply directly. A broker can also introduce the file. Either way, the
-          assessment is the same: the borrowing entity, the security, the purpose and the exit.
-          Brokers are useful when they already hold the entity documents, the first-mortgage details
-          and a clear timetable.
+          assessment covers the borrowing entity, the security, the purpose and the exit. Brokers
+          help when they already hold the entity documents, the first-mortgage details and a clear
+          timetable.
         </p>
         <p>
           We respond {AppConfig.responseTime}. Phone {AppConfig.phone} or email {AppConfig.email}.
@@ -85,8 +81,8 @@ export default function PrivateLenderGoldCoastPage() {
         <p className="mb-4">
           From Broadbeach we provide business loans, investment loans and second mortgages from{' '}
           {AppConfig.loanRange.label}. Terms are {AppConfig.terms.label}. Business and investment
-          rates start from {AppConfig.rates.business}% p.a. We offer{' '}
-          {AppConfig.turnaround.approval.toLowerCase()} approval and settlement typically within{' '}
+          rates start from {AppConfig.rates.business}% p.a. We can approve a complete application on
+          the same day, and settlement typically follows within{' '}
           {AppConfig.turnaround.settlement.toLowerCase()} of approval once documents are signed.
         </p>
         <p>
