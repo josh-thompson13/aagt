@@ -28,8 +28,8 @@ export interface ProductPageProps {
 }
 
 const borrowerNotice = {
-  heading: 'Business and Corporate Borrowers Only',
-  body: 'We lend to companies, incorporated bodies and trustees for business or investment purposes. We do not provide personal or consumer loans.',
+  heading: 'Business and Company borrowers only.',
+  body: 'We lend to companies, incorporated bodies and trustees for any business or investment purpose.',
   short:
     'Available to corporate, incorporated and trustee borrowers only, for business or investment purposes.',
 };
